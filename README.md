@@ -1,4 +1,4 @@
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/8fa77208-d669-45a6-b888-1632149062e2" /># BeyondChats Learning Platform
+# BeyondChats Learning Platform
 
 A full-stack web application that helps students revise from their coursebooks using AI-powered quizzes and progress tracking.
 
