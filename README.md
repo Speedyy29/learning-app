@@ -37,7 +37,8 @@ A full-stack web application that helps students revise from their coursebooks u
 
 ## 🚀 Live Demo
 
-**Live URL:**(https://beyondchats-learning.vercel.app/)
+**Live URL:** [https://your-app-url.vercel.app](https://your-app-url.vercel.app)
+
 ## 📦 Installation & Setup
 
 ### Prerequisites
@@ -51,3 +52,68 @@ A full-stack web application that helps students revise from their coursebooks u
 ```bash
 git clone <your-repo-url>
 cd beyondchats-learning-app/backend
+
+Install dependencies:
+
+bashnpm install
+
+Create .env file:
+
+envPORT=5000
+MONGODB_URI=your_mongodb_connection_string
+OPENAI_API_KEY=your_openai_api_key
+
+Start the server:
+
+bashnpm run dev
+Backend will run on http://localhost:5000
+Frontend Setup
+
+Navigate to frontend directory:
+
+bashcd ../frontend
+
+Install dependencies:
+
+bashnpm install
+
+Create .env file:
+
+envVITE_API_URL=http://localhost:5000/api
+
+Start the development server:
+
+bashnpm run dev
+Frontend will run on http://localhost:5173
+📖 How to Use
+
+Upload a PDF: Click "Upload New PDF" and select your textbook
+Select PDF: Click on any uploaded PDF to select it
+View PDF: Switch to the "PDF Viewer" tab to read your textbook
+Generate Quiz: Use the Quiz Generator to create questions (choose number of questions)
+Take Quiz: Switch to the "Quiz" tab and answer all questions
+Submit: Click "Submit Quiz" to see your results with explanations
+Track Progress: Visit the "Progress" page to see your performance over time
+
+🏗️ Project Structure
+beyondchats-learning-app/
+├── backend/
+│   ├── src/
+│   │   ├── controllers/      # Request handlers
+│   │   ├── models/           # MongoDB schemas
+│   │   ├── routes/           # API routes
+│   │   └── server.js         # Express app entry
+│   ├── uploads/              # Uploaded PDF files
+│   └── package.json
+├── frontend/
+│   ├── src/
+│   │   ├── components/       # React components
+│   │   │   ├── Layout/
+│   │   │   ├── PDF/
+│   │   │   ├── Quiz/
+│   │   │   └── Progress/
+│   │   ├── pages/           # Page components
+│   │   ├── services/        # API service
+│   │   └── App.jsx          # Main app component
+│   └── package.json
+└── README.md
