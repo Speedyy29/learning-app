@@ -37,7 +37,7 @@ A full-stack web application that helps students revise from their coursebooks u
 
 ## 🚀 Live Demo
 
-**Live URL:** [https://your-app-url.vercel.app](https://your-app-url.vercel.app)
+**Live URL:** (https://beyondchats-learning.vercel.app/)
 
 ## 📦 Installation & Setup
 
