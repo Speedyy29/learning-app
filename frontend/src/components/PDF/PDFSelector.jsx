@@ -16,6 +16,21 @@ const PDFSelector = ({ onPDFSelect, selectedPDF }) => {
       setPdfs(data.pdfs || []);
     } catch (error) {
       console.error('Error fetching PDFs:', error);
+      // Use mock data for demo
+      setPdfs([
+        {
+          _id: 'demo-pdf-1',
+          originalName: 'NCERT Physics Class 11 (Demo)',
+          pageCount: 250,
+          uploadDate: '2025-10-07T10:00:00Z'
+        },
+        {
+          _id: 'demo-pdf-2', 
+          originalName: 'Mathematics Textbook (Demo)',
+          pageCount: 180,
+          uploadDate: '2025-10-06T15:30:00Z'
+        }
+      ]);
     } finally {
       setLoading(false);
     }
@@ -38,11 +53,122 @@ const PDFSelector = ({ onPDFSelect, selectedPDF }) => {
       alert('PDF uploaded successfully!');
     } catch (error) {
       console.error('Error uploading PDF:', error);
-      alert('Failed to upload PDF. Please try again.');
+      alert('Failed to upload PDF. Using demo mode with sample PDFs.');
+      // Auto-select a demo PDF
+      onPDFSelect({ id: 'demo-pdf-1', name: 'NCERT Physics Class 11 (Demo)' });
     } finally {
       setUploading(false);
       event.target.value = ''; // Reset file input
     }
+  };
+
+  // Styles defined inside component to avoid reference errors
+  const cardStyle = {
+    background: 'white',
+    padding: '1.5rem',
+    borderRadius: '0.5rem',
+    boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
+  };
+
+  const titleStyle = {
+    fontSize: '1.25rem',
+    fontWeight: 'bold',
+    color: '#1f2937',
+    marginBottom: '1rem',
+  };
+
+  const uploadSectionStyle = {
+    marginBottom: '1.5rem',
+    padding: '1rem',
+    backgroundColor: '#f9fafb',
+    borderRadius: '0.5rem',
+  };
+
+  const uploadLabelStyle = {
+    display: 'block',
+    backgroundColor: uploading ? '#9ca3af' : '#2563eb',
+    color: 'white',
+    padding: '0.75rem 1rem',
+    borderRadius: '0.375rem',
+    cursor: uploading ? 'not-allowed' : 'pointer',
+    textAlign: 'center',
+    fontWeight: '500',
+    marginBottom: '0.5rem',
+  };
+
+  const inputStyle = {
+    display: 'none',
+  };
+
+  const helpTextStyle = {
+    fontSize: '0.875rem',
+    color: '#6b7280',
+    textAlign: 'center',
+    margin: 0,
+  };
+
+  const listStyle = {
+    maxHeight: '300px',
+    overflowY: 'auto',
+  };
+
+  const listTitleStyle = {
+    fontSize: '1rem',
+    fontWeight: '600',
+    color: '#374151',
+    marginBottom: '0.75rem',
+  };
+
+  const loadingStyle = {
+    textAlign: 'center',
+    color: '#6b7280',
+    fontStyle: 'italic',
+    padding: '1rem',
+  };
+
+  const emptyStyle = {
+    textAlign: 'center',
+    color: '#6b7280',
+    padding: '1rem',
+    border: '2px dashed #d1d5db',
+    borderRadius: '0.375rem',
+  };
+
+  const pdfItemStyle = {
+    padding: '0.75rem',
+    border: '1px solid #e5e7eb',
+    borderRadius: '0.375rem',
+    marginBottom: '0.5rem',
+    cursor: 'pointer',
+    transition: 'all 0.2s',
+  };
+
+  const selectedPdfItemStyle = {
+    borderColor: '#2563eb',
+    backgroundColor: '#dbeafe',
+  };
+
+  const pdfInfoStyle = {
+    display: 'flex',
+    flexDirection: 'column',
+  };
+
+  const pdfNameStyle = {
+    fontWeight: '500',
+    color: '#1f2937',
+    marginBottom: '0.25rem',
+  };
+
+  const pdfMetaStyle = {
+    fontSize: '0.875rem',
+    color: '#6b7280',
+  };
+
+  const selectedBadgeStyle = {
+    fontSize: '0.75rem',
+    color: '#059669',
+    fontWeight: '600',
+    marginTop: '0.5rem',
   };
 
   return (
@@ -96,115 +222,6 @@ const PDFSelector = ({ onPDFSelect, selectedPDF }) => {
       </div>
     </div>
   );
-};
-
-// Styles
-const cardStyle = {
-  background: 'white',
-  padding: '1.5rem',
-  borderRadius: '0.5rem',
-  boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
-};
-
-const titleStyle = {
-  fontSize: '1.25rem',
-  fontWeight: 'bold',
-  color: '#1f2937',
-  marginBottom: '1rem',
-};
-
-const uploadSectionStyle = {
-  marginBottom: '1.5rem',
-  padding: '1rem',
-  backgroundColor: '#f9fafb',
-  borderRadius: '0.5rem',
-};
-
-const uploadLabelStyle = {
-  display: 'block',
-  backgroundColor: '#2563eb',
-  color: 'white',
-  padding: '0.75rem 1rem',
-  borderRadius: '0.375rem',
-  cursor: 'pointer',
-  textAlign: 'center',
-  fontWeight: '500',
-  marginBottom: '0.5rem',
-};
-
-const inputStyle = {
-  display: 'none',
-};
-
-const helpTextStyle = {
-  fontSize: '0.875rem',
-  color: '#6b7280',
-  textAlign: 'center',
-  margin: 0,
-};
-
-const listStyle = {
-  maxHeight: '300px',
-  overflowY: 'auto',
-};
-
-const listTitleStyle = {
-  fontSize: '1rem',
-  fontWeight: '600',
-  color: '#374151',
-  marginBottom: '0.75rem',
-};
-
-const loadingStyle = {
-  textAlign: 'center',
-  color: '#6b7280',
-  fontStyle: 'italic',
-  padding: '1rem',
-};
-
-const emptyStyle = {
-  textAlign: 'center',
-  color: '#6b7280',
-  padding: '1rem',
-  border: '2px dashed #d1d5db',
-  borderRadius: '0.375rem',
-};
-
-const pdfItemStyle = {
-  padding: '0.75rem',
-  border: '1px solid #e5e7eb',
-  borderRadius: '0.375rem',
-  marginBottom: '0.5rem',
-  cursor: 'pointer',
-  transition: 'all 0.2s',
-};
-
-const selectedPdfItemStyle = {
-  borderColor: '#2563eb',
-  backgroundColor: '#dbeafe',
-};
-
-const pdfInfoStyle = {
-  display: 'flex',
-  flexDirection: 'column',
-};
-
-const pdfNameStyle = {
-  fontWeight: '500',
-  color: '#1f2937',
-  marginBottom: '0.25rem',
-};
-
-const pdfMetaStyle = {
-  fontSize: '0.875rem',
-  color: '#6b7280',
-};
-
-const selectedBadgeStyle = {
-  fontSize: '0.75rem',
-  color: '#059669',
-  fontWeight: '600',
-  marginTop: '0.5rem',
 };
 
 export default PDFSelector;
