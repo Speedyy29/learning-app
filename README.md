@@ -1,4 +1,4 @@
-# BeyondChats Learning Platform
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/8fa77208-d669-45a6-b888-1632149062e2" /># BeyondChats Learning Platform
 
 A full-stack web application that helps students revise from their coursebooks using AI-powered quizzes and progress tracking.
 
@@ -50,7 +50,7 @@ A full-stack web application that helps students revise from their coursebooks u
 
 1. Clone the repository:
 ```bash
-git clone <your-repo-url>
+git clone <https://github.com/Speedyy29/learning-app>
 cd beyondchats-learning-app/backend
 
 Install dependencies:
