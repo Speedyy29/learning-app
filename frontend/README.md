@@ -1,16 +1,30 @@
-# React + Vite
+# BeyondChats Learning Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack web application for students to upload PDF textbooks and generate AI-powered quizzes for revision.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Must-Have Features (Implemented)
+- ✅ PDF Upload & Selection
+- ✅ PDF Viewer with navigation
+- ✅ AI-Powered Quiz Generation (MCQ, SAQ, LAQ)
+- ✅ Interactive Quiz Taking Interface
+- ✅ Automatic Scoring with Explanations
+- ✅ Progress Tracking Dashboard
+- ✅ Responsive Design
 
-## React Compiler
+### Tech Stack
+- **Frontend**: React, Vite, CSS-in-JS
+- **Backend**: Node.js, Express, MongoDB
+- **AI**: OpenAI GPT-4 for quiz generation
+- **Deployment**: Vercel (Frontend), Render (Backend)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Setup Instructions
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Backend Setup
+```bash
+cd backend
+npm install
+cp .env.example .env
+# Add your MongoDB URI and OpenAI API key to .env
+npm run dev
